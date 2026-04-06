@@ -1,0 +1,21 @@
+#include <stdio.h>
+#include <stdlib.h>
+int main() {
+    int n;
+    if (scanf("%d", &n) != 1) {
+        printf("Invalid input\n");
+        return 1;
+    }
+    n = abs(n);
+    if (n < 10000 || n > 99999) {
+        printf("Error: Input must be a five-digit number.\n");
+        return 1;
+    }
+    int sum = 0;
+    while (n > 0) {
+        sum += n % 10; // Get last digit
+        n /= 10;       // Remove last digit
+    }
+    printf("%d\n", sum);
+    return 0;
+}
